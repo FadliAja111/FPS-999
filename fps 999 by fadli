@@ -1,0 +1,160 @@
+-- Mendapatkan objek pemain
+local player = game.Players.LocalPlayer
+
+-- Mendapatkan objek karakter pemain
+local character = player.Character
+
+-- Membuat GUI
+local gui = Instance.new("ScreenGui")
+gui.Name = "MyGUI"
+gui.Parent = game.CoreGui
+
+-- Membuat frame GUI
+local frame = Instance.new("Frame")
+frame.Name = "MyFrame"
+frame.Parent = gui
+frame.Size = UDim2.new(0, 200, 0, 200)
+frame.Position = UDim2.new(0, 10, 0, 10)
+frame.BackgroundColor3 = Color3.new(1, 1, 1)
+frame.BorderSizePixel = 2
+frame.BorderColor3 = Color3.new(0, 0, 0)
+
+-- Membuat title GUI
+local title = Instance.new("TextLabel")
+title.Name = "MyTitle"
+title.Parent = frame
+title.Size = UDim2.new(1, 0, 0, 20)
+title.Position = UDim2.new(0, 0, 0, 0)
+title.BackgroundColor3 = Color3.new(0, 0, 1)
+title.TextColor3 = Color3.new(1, 1, 1)
+title.Text = "FADLI MOD"
+title.Font = Enum.Font.SourceSans
+title.FontSize = Enum.FontSize.Size14
+
+-- Membuat tombol ESP player
+local espPlayerButton = Instance.new("TextButton")
+espPlayerButton.Name = "MyESPPlayerButton"
+espPlayerButton.Parent = frame
+espPlayerButton.Size = UDim2.new(1, 0, 0, 20)
+espPlayerButton.Position = UDim2.new(0, 0, 0, 30)
+espPlayerButton.BackgroundColor3 = Color3.new(1, 1, 1)
+espPlayerButton.TextColor3 = Color3.new(0, 0, 0)
+espPlayerButton.Text = "ESP Player"
+espPlayerButton.Font = Enum.Font.SourceSans
+espPlayerButton.FontSize = Enum.FontSize.Size14
+
+-- Membuat tombol ESP enemy
+local espEnemyButton = Instance.new("TextButton")
+espEnemyButton.Name = "MyESPEnemyButton"
+espEnemyButton.Parent = frame
+espEnemyButton.Size = UDim2.new(1, 0, 0, 20)
+espEnemyButton.Position = UDim2.new(0, 0, 0, 60)
+espEnemyButton.BackgroundColor3 = Color3.new(1, 1, 1)
+espEnemyButton.TextColor3 = Color3.new(0, 0, 0)
+espEnemyButton.Text = "ESP Enemy"
+espEnemyButton.Font = Enum.Font.SourceSans
+espEnemyButton.FontSize = Enum.FontSize.Size14
+
+-- Membuat tombol FPS
+local fpsButton = Instance.new("TextButton")
+fpsButton.Name = "MyFPSButton"
+fpsButton.Parent = frame
+fpsButton.Size = UDim2.new(1, 0, 0, 20)
+fpsButton.Position = UDim2.new(0, 0, 0, 90)
+fpsButton.BackgroundColor3 = Color3.new(1, 1, 1)
+fpsButton.TextColor3 = Color3.new(0, 0, 0)
+fpsButton.Text = "FPS: 9999"
+fpsButton.Font = Enum.Font.SourceSans
+fpsButton.FontSize = Enum.FontSize.Size14
+
+-- Membuat fungsi untuk membuat GUI bisa digeser
+local function makeDraggable()
+    local dragging = false
+    local dragStart = Vector2.new(0, 0)
+    local startPos = Vector2.new(0, 0)
+
+    frame.InputBegan:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = true
+            dragStart = input.Position
+            startPos = frame.Position
+        end
+    end)
+
+    frame.InputChanged:Connect(function(input)
+        if dragging and input.UserInputType == Enum.UserInputType.MouseMovement then
+            local delta = input.Position - dragStart
+            frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
+        end
+    end)
+
+    frame.InputEnded:Connect(function(input)
+        if input.UserInputType == Enum.UserInputType.MouseButton1 then
+            dragging = false
+        end
+    end)
+end
+
+-- Membuat fungsi untuk membuat ESP player
+local function makeESPPlayer()
+    for _, player in pairs(game.Players:GetPlayers()) do
+        if player ~= game.Players.LocalPlayer then
+            local esp = Instance.new("BillboardGui")
+            esp.Name = "MyESP"
+            esp.Parent = player.Character.Head
+            esp.Size = UDim2.new(0, 100, 0, 20)
+            esp.StudsOffset = Vector3.new(0, 2, 0)
+
+            local text = Instance.new("TextLabel")
+            text.Name = "MyText"
+            text.Parent = esp
+            text.Size = UDim2.new(1, 0, 1, 0)
+            text.BackgroundColor3 = Color3.new(1, 1, 1)
+            text.TextColor3 = Color3.new(0, 0, 0)
+            text.Text = player.Name
+            text.Font = Enum.Font.SourceSans
+            text.FontSize = Enum.FontSize.Size14
+        end
+    end
+end
+
+-- Membuat fungsi untuk membuat ESP enemy
+local function makeESPEnemy()
+    for _, enemy in pairs(game.Workspace:GetChildren()) do
+        if enemy:IsA("Model") and enemy.Name ~= game.Players.LocalPlayer.Name then
+            local esp = Instance.new("BillboardGui")
+            esp.Name = "MyESP"
+            esp.Parent = enemy.Head
+            esp.Size = UDim2.new(0, 100, 0, 20)
+            esp.StudsOffset = Vector3.new(0, 2, 0)
+
+            local text = Instance.new("TextLabel")
+            text.Name = "MyText"
+            text.Parent = esp
+            text.Size = UDim2.new(1, 0, 1, 0)
+            text.BackgroundColor3 = Color3.new(1, 1, 1)
+            text.TextColor3 = Color3.new(1, 0, 0)
+            text.Text = "Enemy"
+            text.Font = Enum.Font.SourceSans
+            text.FontSize = Enum.FontSize.Size14
+        end
+    end
+end
+
+-- Membuat fungsi untuk membuat FPS
+local function makeFPS()
+    local fps = 9999
+    local runService = game:GetService("RunService")
+
+    runService.RenderStepped:Connect(function()
+        fps = 9999
+    end)
+
+    fpsButton.Text = "FPS: " .. fps
+end
+
+-- Menghubungkan fungsi-fungsi
+makeDraggable()
+espPlayerButton.MouseButton1Click:Connect(makeESPPlayer)
+espEnemyButton.MouseButton1Click:Connect(makeESPEnemy)
+fpsButton.MouseButton1Click:Connect(makeFPS)
